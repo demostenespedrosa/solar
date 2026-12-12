@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+  --apple-bg: #f5f5f7;
+  --apple-surface: #ffffff;
+  --apple-surface-muted: #fbfbfd;
+  --apple-sidebar: rgba(255, 255, 255, 0.86);
+  --apple-border: rgba(0, 0, 0, 0.08);
+  --apple-border-strong: rgba(0, 0, 0, 0.14);
+  --apple-text: #1d1d1f;
+  --apple-text-secondary: #6e6e73;
+  --apple-text-tertiary: #86868b;
+  --apple-blue: #0071e3;
+  --apple-blue-hover: #0077ed;
+  --apple-green: #1e8e3e;
+  --apple-orange: #c96a00;
+  --apple-red: #d93025;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--apple-bg);
+  color: var(--apple-text);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Apple Frosted Glass Surface */
+.apple-glass {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+.apple-shadow-sm {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.apple-shadow {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* Native Modal Dialog — Modern Web Guidance (Apple Sheet Style) */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-width: min(760px, 92vw);
+  max-height: 86vh;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 18px;
+  background: #ffffff;
+  color: var(--apple-text);
+  padding: 0;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.16),
+    0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog::backdrop {
+  background: rgba(29, 29, 31, 0.28);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Accessible Apple Segmented Tab Bar (shape + pill elevation, not color alone) */
+.nbr-tablist {
+  display: inline-flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(0, 0, 0, 0.055);
+  border-radius: 10px;
+}
+
+.nbr-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.nbr-tab {
+  position: relative;
+  flex: none;
+  padding: 0.38rem 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--apple-text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.nbr-tab:hover {
+  color: var(--apple-text);
+}
+
+.nbr-tab[aria-selected="true"] {
+  color: var(--apple-text);
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.nbr-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.65rem 1px;
+  border-block-end: 2px solid var(--apple-blue);
+  border-radius: 2px;
+}
+
+/* Responsive Engineering Tables — Modern Web Guidance (Apple Numbers Style) */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(480px, 65vh);
+  container-type: inline-size;
+  border: 1px solid var(--apple-border);
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.nbr-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.8125rem;
+}
+
+.nbr-table caption {
+  text-align: left;
+  padding: 0.85rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--apple-text);
+  background: #fbfbfd;
+  border-bottom: 1px solid var(--apple-border);
+}
+
+.nbr-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.nbr-table thead th {
+  background: #f5f5f7;
+  color: var(--apple-text-secondary);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.01em;
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--apple-border);
+  white-space: nowrap;
+}
+
+.nbr-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: #ffffff;
+  color: var(--apple-text);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.055);
+  white-space: nowrap;
+}
+
+.nbr-table tbody td {
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.055);
+  color: #3a3a3c;
+  white-space: nowrap;
+}
+
+.nbr-table tbody tr:last-child th,
+.nbr-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.nbr-table tbody tr:hover th,
+.nbr-table tbody tr:hover td {
+  background: #f5f8ff;
+}
+
+@container (width < 560px) {
+  .nbr-table,
+  .nbr-table thead,
+  .nbr-table tbody,
+  .nbr-table tr,
+  .nbr-table th,
+  .nbr-table td {
+    display: block;
+    white-space: normal;
+  }
+
+  .nbr-table thead {
+    display: none;
+  }
+
+  .nbr-table tbody tr {
+    margin: 0.65rem;
+    border: 1px solid var(--apple-border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .nbr-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: #f5f5f7;
+    border-bottom: 1px solid var(--apple-border);
+  }
+
+  .nbr-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5rem 0.85rem;
+  }
+
+  .nbr-table tbody td::before {
+    content: attr(data-label);
+    color: var(--apple-text-secondary);
+    font-weight: 500;
+  }
+}
+
+/* Apple Freeform-inspired Clean Dot Grid Canvas */
+.cad-grid-freeform {
+  background-color: #f5f5f7;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.13) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Crisp Architectural Paper Grid (Prancha Técnica) */
+.cad-grid-paper {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle macOS-style scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.16);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.28);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #1d1d1f !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
